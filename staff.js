@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
         errorDiv.textContent = '';
         successDiv.textContent = '';
         
-        const slotId = document.getElementById('slot-id').value;
         const checkInCode = document.getElementById('checkin-code').value;
 
         btn.disabled = true;
@@ -21,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const res = await fetch(`${API_BASE}/staff/verify-checkin`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ slotId, checkInCode })
+                body: JSON.stringify({ checkInCode })
             });
             const data = await res.json();
 
@@ -35,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
             errorDiv.textContent = 'Server connection failed.';
         } finally {
             btn.disabled = false;
-            btn.textContent = 'Verify Access';
+            btn.textContent = 'Verify & Check-In';
         }
     });
 });
